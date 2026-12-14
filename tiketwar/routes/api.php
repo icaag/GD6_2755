@@ -8,8 +8,8 @@ use App\Http\Controllers\Api\TokenController; // BARU
 
 
 // Token admin (Tugas Rumah: Sanctum dan Audit Keamanan) // BARU
-Route::post('/login', [TokenController::class, 'store']) // BARU
- ->name('api.login'); // BARU
+Route::post('/login', [TokenController::class, 'store'])
+ ->middleware('throttle:login')->name('api.login');
 Route::middleware('auth:sanctum')->group(function () { // BARU
  Route::post('/logout', [TokenController::class, 'destroy']) // BARU
  ->name('api.logout'); // BARU
