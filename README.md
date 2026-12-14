@@ -5,3 +5,10 @@ Modul ini cukup memakai php artisan serve karena tidak ada file yang perlu dikom
 •⁠  ⁠PHP: 8.5.12
 •⁠  ⁠Composer: 2.10.3
 •⁠  ⁠Laravel Installer: 5.32.0
+
+## Latihan Debbuging 7 Modul 9
+Debugging 2: Alamat API tidak terbaca
+Kesalahan terjadi karena variabel API_URL pada .env tidak menggunakan awalan VITE_, sehingga nilainya terbaca sebagai undefined. Akibatnya, fetch() mengirim request ke server Vite melalui alamat /undefined/konser. Server mengembalikan HTML dengan status 200, tetapi gagal dikonversi menjadi JSON sehingga menghasilkan null dan menyebabkan error.
+
+Debugging 3: Permintaan tanpa henti
+Kesalahan terjadi karena useEffect() tidak memiliki dependency array. Setiap pemanggilan setDaftar() memperbarui state dan menyebabkan re-render, sehingga useEffect() kembali dijalankan dan mengirim request secara terus-menerus.
