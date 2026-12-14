@@ -4,6 +4,18 @@ use App\Http\Controllers\Api\KonserController;
 use App\Http\Controllers\Api\PesananController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\TokenController; // BARU
+
+
+// Token admin (Tugas Rumah: Sanctum dan Audit Keamanan) // BARU
+Route::post('/login', [TokenController::class, 'store']) // BARU
+ ->name('api.login'); // BARU
+Route::middleware('auth:sanctum')->group(function () { // BARU
+ Route::post('/logout', [TokenController::class, 'destroy']) // BARU
+ ->name('api.logout'); // BARU
+ Route::get('/admin/pesanan', [PesananController::class, 'index']) // BARU
+ ->name('api.admin.pesanan.index'); // BARU
+});
 
 Route::get('/user', function (Request $request) {
     return $request->user();
