@@ -33,6 +33,17 @@ pesanan:baca. Request tanpa token menghasilkan status
 401, sedangkan token dengan ability pesanan:baca
 menghasilkan status 200.
 
+### Soal 3: Token Kedaluwarsa
+
+Token yang tidak pernah kedaluwarsa berbahaya karena
+apabila token tersebut bocor, pihak yang tidak berwenang
+dapat terus menggunakannya untuk mengakses endpoint
+yang dilindungi selama token belum dicabut.
+
+Dengan menerapkan waktu kedaluwarsa, masa penggunaan
+token menjadi terbatas sehingga dapat mengurangi risiko
+penyalahgunaan token dalam jangka panjang.
+
 ## Latihan Debbuging 7 Modul 9
 Debugging 2: Alamat API tidak terbaca
 Kesalahan terjadi karena variabel API_URL pada .env tidak menggunakan awalan VITE_, sehingga nilainya terbaca sebagai undefined. Akibatnya, fetch() mengirim request ke server Vite melalui alamat /undefined/konser. Server mengembalikan HTML dengan status 200, tetapi gagal dikonversi menjadi JSON sehingga menghasilkan null dan menyebabkan error.
