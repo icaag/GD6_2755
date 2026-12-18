@@ -88,6 +88,19 @@ Dengan demikian, mekanisme ini dapat mencegah race
 condition, pemrosesan pesanan secara berulang, dan
 pengembalian stok tiket lebih dari satu kali.
 
+### Soal 7: API Laporan Ringkasan untuk Admin
+
+Perhitungan di database lebih efisien karena database
+dapat langsung melakukan operasi agregasi seperti
+COUNT, SUM, dan GROUP BY tanpa harus mengirimkan
+seluruh data pesanan ke aplikasi.
+
+Dengan demikian, jumlah data yang ditransfer dan
+penggunaan memori pada aplikasi dapat dikurangi.
+Pendekatan ini juga lebih sesuai untuk menangani
+jumlah data yang semakin besar.
+
+
 ## Latihan Debbuging 7 Modul 9
 Debugging 2: Alamat API tidak terbaca
 Kesalahan terjadi karena variabel API_URL pada .env tidak menggunakan awalan VITE_, sehingga nilainya terbaca sebagai undefined. Akibatnya, fetch() mengirim request ke server Vite melalui alamat /undefined/konser. Server mengembalikan HTML dengan status 200, tetapi gagal dikonversi menjadi JSON sehingga menghasilkan null dan menyebabkan error.

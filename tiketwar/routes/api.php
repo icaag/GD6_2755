@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\KonserController;
 use App\Http\Controllers\Api\PesananController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\LaporanController as ApiLaporanController;
 use App\Http\Controllers\Api\TokenController; // BARU
 
 
@@ -30,6 +31,17 @@ Route::middleware('auth:sanctum')->group(function () { // BARU
         ->whereNumber('konser')
         ->name('api.konser.destroy');
 
+    Route::patch('/pesanan/{pesanan}/bayar', [PesananController::class, 'bayar'])
+        ->whereNumber('pesanan')
+        ->name('api.pesanan.bayar');
+
+    Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])
+        ->whereNumber('pesanan')
+        ->name('api.pesanan.batal');
+
+    Route::get('/admin/laporan', [ApiLaporanController::class, 'index'])
+        ->name('api.admin.laporan.index');
+
 });
 
 Route::get('/user', function (Request $request) {
@@ -46,11 +58,5 @@ Route::get('/konser/{konser}', [KonserController::class, 'show']) // BARU
 Route::post('/konser/{konser}/pesanan', [PesananController::class, 'store']) // BARU
  ->whereNumber('konser')->name('api.pesanan.store');
 
- // API Bayar dan Batal Pesanan
-Route::patch('/pesanan/{pesanan}/bayar', [PesananController::class, 'bayar'])
-    ->whereNumber('pesanan')
-    ->name('api.pesanan.bayar');
+ 
 
-Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])
-    ->whereNumber('pesanan')
-    ->name('api.pesanan.batal');
