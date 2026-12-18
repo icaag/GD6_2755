@@ -17,6 +17,22 @@ diperlakukan sebagai data, bukan sebagai bagian dari
 perintah SQL, sehingga pengguna tidak dapat memanipulasi
 struktur query melalui parameter tersebut.
 
+### Soal 2: Token dengan Hak Akses Terbatas
+
+Status 401 Unauthorized menunjukkan bahwa pengguna belum
+berhasil diautentikasi, misalnya karena tidak memiliki
+token atau menggunakan token yang tidak valid.
+
+Sementara itu, status 403 Forbidden menunjukkan bahwa
+pengguna sudah berhasil diautentikasi, tetapi tidak
+memiliki hak akses yang diperlukan.
+
+Pada pengujian ini, token dengan ability konser:baca
+menghasilkan status 403 karena tidak memiliki ability
+pesanan:baca. Request tanpa token menghasilkan status
+401, sedangkan token dengan ability pesanan:baca
+menghasilkan status 200.
+
 ## Latihan Debbuging 7 Modul 9
 Debugging 2: Alamat API tidak terbaca
 Kesalahan terjadi karena variabel API_URL pada .env tidak menggunakan awalan VITE_, sehingga nilainya terbaca sebagai undefined. Akibatnya, fetch() mengirim request ke server Vite melalui alamat /undefined/konser. Server mengembalikan HTML dengan status 200, tetapi gagal dikonversi menjadi JSON sehingga menghasilkan null dan menyebabkan error.

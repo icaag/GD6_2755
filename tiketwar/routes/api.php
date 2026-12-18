@@ -13,8 +13,9 @@ Route::post('/login', [TokenController::class, 'store'])
 Route::middleware('auth:sanctum')->group(function () { // BARU
  Route::post('/logout', [TokenController::class, 'destroy']) // BARU
  ->name('api.logout'); // BARU
- Route::get('/admin/pesanan', [PesananController::class, 'index']) // BARU
- ->name('api.admin.pesanan.index'); // BARU
+ Route::get('/admin/pesanan', [PesananController::class, 'index'])
+    ->middleware('abilities:pesanan:baca')
+    ->name('api.admin.pesanan.index');
 });
 
 Route::get('/user', function (Request $request) {
