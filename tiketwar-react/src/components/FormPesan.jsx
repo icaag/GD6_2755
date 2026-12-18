@@ -48,10 +48,11 @@ export default function FormPesan({ konser, onBerhasil }) {
         <form className="form" onSubmit={kirim} noValidate>
         <h2>Pesan Tiket</h2>
         {pesanan && (
-        <Pemberitahuan jenis="sukses">
-        Pesanan #{pesanan.id} berhasil dibuat. Total{' '}
-        {formatRupiah(pesanan.total)}, status {pesanan.status.replace('_', ' ')}.
-        </Pemberitahuan>
+            <Pemberitahuan jenis="sukses">
+                Pesanan #{pesanan.id} berhasil dibuat. Total{' '}
+                {formatRupiah(pesanan.total)}, status{' '}
+                {pesanan.status.replace('_', ' ')}.
+            </Pemberitahuan>
         )}
         {pesanError && <Pemberitahuan jenis="error">{pesanError}</Pemberitahuan>}
         <label>

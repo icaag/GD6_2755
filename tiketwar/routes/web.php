@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KonserController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PesananController;
+use App\Http\Controllers\AkunController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman publik
@@ -59,5 +60,12 @@ Route::middleware('auth')->group(function () { // BARU
         ->name('laporan.index');
     Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])
         ->name('laporan.pdf');
+        
+    // Ganti kata sandi admin
+    Route::get('/akun/password', [AkunController::class, 'editPassword'])
+        ->name('akun.password');
+
+    Route::put('/akun/password', [AkunController::class, 'updatePassword'])
+        ->name('akun.password.update');
 
 }); // BARU

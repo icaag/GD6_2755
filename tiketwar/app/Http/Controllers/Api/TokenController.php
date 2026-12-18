@@ -24,8 +24,13 @@ class TokenController extends Controller
             ], 401);
         }
 
-        $token = $user->createToken('postman')->plainTextToken;
-        return response()->json(['token' => $token]);
+        $token = $user->createToken(
+            'postman',
+            ['pesanan:baca'],
+            now()->addHour()
+        )->plainTextToken;
+
+         return response()->json(['token' => $token]);
     }
 
     // Logout: mencabut token yang dipakai pada permintaan ini.

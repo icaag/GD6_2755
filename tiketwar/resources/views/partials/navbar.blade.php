@@ -16,13 +16,20 @@
             </li>
 
             @auth
-            <li class="nav-item">
-                <a class="nav-link" href="{{route('pesanan.index') }}">Pesanan</a>
-            </li> 
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('pesanan.index') }}">Pesanan</a>
+                </li> 
 
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('laporan.index') }}">Laporan</a>
-            </li> 
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('laporan.index') }}">Laporan</a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('akun.*') ? 'active' : '' }}"
+                        href="{{ route('akun.password') }}">
+                            Ganti Kata Sandi
+                        </a>
+                </li>
             @endauth
         </ul>
 
