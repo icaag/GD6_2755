@@ -44,6 +44,21 @@ Dengan menerapkan waktu kedaluwarsa, masa penggunaan
 token menjadi terbatas sehingga dapat mengurangi risiko
 penyalahgunaan token dalam jangka panjang.
 
+### Soal 4: Ganti Kata Sandi Admin
+
+Perubahan kata sandi melalui fitur ganti kata sandi
+hanya memperbarui data password pada tabel users,
+bukan nilai ADMIN_PASSWORD pada file .env.
+
+Apabila php artisan migrate:fresh --seed dijalankan,
+tabel database akan dibuat ulang dan AdminSeeder
+akan membuat kembali akun admin menggunakan
+ADMIN_PASSWORD yang terdapat pada file .env.
+
+Akibatnya, kata sandi hasil perubahan sebelumnya
+akan hilang dan kata sandi admin kembali mengikuti
+nilai ADMIN_PASSWORD pada file .env.
+
 ## Latihan Debbuging 7 Modul 9
 Debugging 2: Alamat API tidak terbaca
 Kesalahan terjadi karena variabel API_URL pada .env tidak menggunakan awalan VITE_, sehingga nilainya terbaca sebagai undefined. Akibatnya, fetch() mengirim request ke server Vite melalui alamat /undefined/konser. Server mengembalikan HTML dengan status 200, tetapi gagal dikonversi menjadi JSON sehingga menghasilkan null dan menyebabkan error.

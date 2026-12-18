@@ -17,8 +17,14 @@
         @endif {{-- BARU --}}
 
         @if (session('error')) {{-- BARU --}}
-        <div class="alert alert-danger">{{ session('error') }}</div> {{-- BARU --}}
+            <div class="alert alert-danger">{{ session('error') }}</div> {{-- BARU --}}
         @endif {{-- BARU --}}
+
+        @if (session('status'))
+            <div class="alert alert-success">
+                {{ session('status') }}
+            </div>
+        @endif
 
         @yield('content')
     </main>
