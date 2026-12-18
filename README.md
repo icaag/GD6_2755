@@ -59,6 +59,19 @@ Akibatnya, kata sandi hasil perubahan sebelumnya
 akan hilang dan kata sandi admin kembali mengikuti
 nilai ADMIN_PASSWORD pada file .env.
 
+### Soal 5: API CRUD Konser untuk Admin
+
+Status 204 No Content digunakan karena proses
+penghapusan konser berhasil dilakukan dan server
+tidak perlu mengembalikan data pada response body.
+
+Konser yang sudah memiliki pesanan tidak boleh
+dihapus karena memiliki keterkaitan dengan data
+pesanan pelanggan. Penghapusan dapat mengganggu
+integritas referensial database serta menyebabkan
+informasi riwayat pesanan dan laporan kehilangan
+data konser yang berkaitan.
+
 ## Latihan Debbuging 7 Modul 9
 Debugging 2: Alamat API tidak terbaca
 Kesalahan terjadi karena variabel API_URL pada .env tidak menggunakan awalan VITE_, sehingga nilainya terbaca sebagai undefined. Akibatnya, fetch() mengirim request ke server Vite melalui alamat /undefined/konser. Server mengembalikan HTML dengan status 200, tetapi gagal dikonversi menjadi JSON sehingga menghasilkan null dan menyebabkan error.
