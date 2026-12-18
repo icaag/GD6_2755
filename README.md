@@ -72,6 +72,22 @@ integritas referensial database serta menyebabkan
 informasi riwayat pesanan dan laporan kehilangan
 data konser yang berkaitan.
 
+### Soal 6: API Bayar dan Batal Pesanan untuk Admin
+
+Status pesanan diperiksa di dalam transaksi setelah
+lockForUpdate() agar sistem menggunakan kondisi data
+terbaru dan mencegah perubahan data secara bersamaan.
+
+Apabila terdapat dua request pembatalan terhadap
+pesanan yang sama, request kedua harus menunggu
+hingga transaksi pertama selesai. Setelah penguncian
+dilepas, request kedua membaca status terbaru dan
+ditolak karena pesanan sudah dibatalkan.
+
+Dengan demikian, mekanisme ini dapat mencegah race
+condition, pemrosesan pesanan secara berulang, dan
+pengembalian stok tiket lebih dari satu kali.
+
 ## Latihan Debbuging 7 Modul 9
 Debugging 2: Alamat API tidak terbaca
 Kesalahan terjadi karena variabel API_URL pada .env tidak menggunakan awalan VITE_, sehingga nilainya terbaca sebagai undefined. Akibatnya, fetch() mengirim request ke server Vite melalui alamat /undefined/konser. Server mengembalikan HTML dengan status 200, tetapi gagal dikonversi menjadi JSON sehingga menghasilkan null dan menyebabkan error.

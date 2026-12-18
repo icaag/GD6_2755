@@ -45,3 +45,12 @@ Route::get('/konser/{konser}', [KonserController::class, 'show']) // BARU
 
 Route::post('/konser/{konser}/pesanan', [PesananController::class, 'store']) // BARU
  ->whereNumber('konser')->name('api.pesanan.store');
+
+ // API Bayar dan Batal Pesanan
+Route::patch('/pesanan/{pesanan}/bayar', [PesananController::class, 'bayar'])
+    ->whereNumber('pesanan')
+    ->name('api.pesanan.bayar');
+
+Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])
+    ->whereNumber('pesanan')
+    ->name('api.pesanan.batal');
